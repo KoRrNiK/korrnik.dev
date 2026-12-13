@@ -5,7 +5,7 @@ const gh = 'https://github.com/KoRrNiK'
 
 const en = {
 	description: 'korrnik - developer from Poland. Games, mods and the web.',
-	notebook: 'notebook no. 26',
+	notebook: 'notebook no.',
 	date: 'date:',
 	page: 'p. 1',
 	page2: 'p. 2',
@@ -60,7 +60,7 @@ type Messages = typeof en
 
 const pl: Messages = {
 	description: 'korrnik - programista z Polski. Gry, mody i web.',
-	notebook: 'zeszyt nr 26',
+	notebook: 'zeszyt nr',
 	date: 'data:',
 	page: 's. 1',
 	page2: 's. 2',

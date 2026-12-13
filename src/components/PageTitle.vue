@@ -6,6 +6,8 @@ import { t } from '../content/i18n'
 import { lang } from '../lib/prefs'
 import { intro, titleClip } from '../lib/motion'
 
+const issue = String(new Date().getFullYear()).slice(-2)
+
 const today = computed(() =>
 	new Intl.DateTimeFormat(lang.value, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()),
 )
@@ -18,7 +20,7 @@ const star = [
 
 <template>
 	<motion.header class="top hand muted" v-bind="intro(0.1)">
-		<span>{{ t.notebook }}</span>
+		<span>{{ t.notebook }} {{ issue }}</span>
 		<span>
 			{{ t.date }} <u>{{ today }}</u>
 		</span>
