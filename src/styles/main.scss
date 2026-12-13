@@ -1,0 +1,171 @@
+@use 'tokens' as *;
+
+@property --dog {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 44px;
+}
+
+:root {
+	--hand: 'Caveat', 'Segoe Print', cursive;
+	--body: 'Kalam', 'Segoe Print', cursive;
+	--desk: #3b3a36;
+	--paper: #fdfcf6;
+	--rule: #b9cde6;
+	--margin: #e8a0a0;
+	--ink: #1d3fbb;
+	--link: #1d3fbb;
+	--red: #c8302a;
+	--muted: #666660;
+	--hl: #ffec3d;
+	--hl-ink: #1d3fbb;
+	--shadow: rgba(0, 0, 0, 0.4);
+	--fold: #e9e5d4;
+	--coffee: #7a461c;
+	--spill-blend: multiply;
+	--stain: rgba(140, 90, 40, 0.28);
+	--stain-soft: rgba(140, 90, 40, 0.08);
+	color-scheme: light;
+
+	&[data-theme='dark'] {
+		--desk: #0e0e10;
+		--paper: #1b1b1f;
+		--rule: #2c2d35;
+		--margin: #6e2f3a;
+		--ink: #e4e1d6;
+		--link: #8fb8ff;
+		--red: #ff7a7a;
+		--muted: #8d8d95;
+		--hl: #ffe14d;
+		--hl-ink: #1b1b1f;
+		--shadow: rgba(0, 0, 0, 0.7);
+		--fold: #2a2a30;
+		--coffee: #c8925a;
+		--spill-blend: normal;
+		--stain: rgba(200, 150, 90, 0.22);
+		--stain-soft: rgba(200, 150, 90, 0.06);
+		color-scheme: dark;
+	}
+}
+
+html {
+	background: var(--desk);
+	scrollbar-width: thin;
+	scrollbar-color: var(--muted) var(--desk);
+
+	&[data-vt='circle']::view-transition-old(root),
+	&[data-vt='circle']::view-transition-new(root) {
+		animation: none;
+		mix-blend-mode: normal;
+	}
+}
+
+body {
+	margin: 0;
+	color: var(--ink);
+	font-family: var(--body);
+	font-size: 19px;
+	line-height: $line;
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: var(--link);
+	text-decoration: underline wavy 1px;
+	text-underline-offset: 5px;
+
+	&:hover {
+		color: var(--red);
+	}
+}
+
+p {
+	margin: 0;
+}
+
+:focus-visible {
+	outline: 2px dashed var(--red);
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+::selection {
+	background: var(--hl);
+	color: var(--hl-ink);
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--desk);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--muted);
+	border: 3px solid var(--desk);
+	border-radius: 10px;
+}
+
+.hand {
+	font-family: var(--hand);
+	font-size: 24px;
+
+	@include mobile {
+		font-size: 21px;
+	}
+}
+
+.muted {
+	color: var(--muted);
+}
+
+.red {
+	color: var(--red);
+}
+
+.heading {
+	margin: 0;
+	font-family: var(--hand);
+	font-weight: 700;
+	font-size: 52px;
+	line-height: $line * 2;
+
+	@include mobile {
+		font-size: 40px;
+	}
+}
+
+.sheet {
+	position: relative;
+	padding: $line 64px $line * 2 120px;
+	box-sizing: border-box;
+	background-color: var(--paper);
+	background-image:
+		linear-gradient(90deg, transparent 78px, var(--margin) 78px, var(--margin) 80px, transparent 80px),
+		repeating-linear-gradient(var(--paper) 0 $line - 1, var(--rule) $line - 1 $line);
+
+	> .holes {
+		position: absolute;
+		left: 26px;
+		top: 40px;
+		bottom: 40px;
+		width: 26px;
+		background: radial-gradient(circle, var(--desk) 10px, transparent 11px) 0 0 / 26px $line * 6 repeat-y;
+	}
+
+	@include mobile {
+		padding: $line 20px $line * 2 62px;
+		font-size: 17px;
+		background-image:
+			linear-gradient(90deg, transparent 46px, var(--margin) 46px, var(--margin) 48px, transparent 48px),
+			repeating-linear-gradient(var(--paper) 0 $line - 1, var(--rule) $line - 1 $line);
+
+		> .holes {
+			left: 10px;
+			width: 22px;
+			background-size: 22px $line * 5;
+		}
+	}
+}

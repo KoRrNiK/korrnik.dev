@@ -1,0 +1,20 @@
+$line: 34px;
+$ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+@mixin tablet {
+	@media (max-width: 1179px) {
+		@content;
+	}
+}
+
+@mixin mobile {
+	@media (max-width: 720px) {
+		@content;
+	}
+}
+
+@mixin reduced-motion {
+	@media (prefers-reduced-motion: reduce) {
+		@content;
+	}
+}

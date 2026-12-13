@@ -1,0 +1,68 @@
+@use 'tokens' as *;
+
+html:lang(pl) [lang='en'],
+html:lang(en) [lang='pl'] {
+	display: none;
+}
+
+body {
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	padding: 24px;
+	box-sizing: border-box;
+}
+
+.torn {
+	position: relative;
+	width: min(520px, 100%);
+	box-sizing: border-box;
+	padding: $line 32px $line * 2 72px;
+	background-color: var(--paper);
+	background-image:
+		linear-gradient(90deg, transparent 52px, var(--margin) 52px, var(--margin) 54px, transparent 54px),
+		repeating-linear-gradient(var(--paper) 0 $line - 1, var(--rule) $line - 1 $line);
+	rotate: -3deg;
+	mask:
+		radial-gradient(circle at 0 $line * 0.5, transparent 9px, #000 9.5px) 0 0 / 22px $line repeat-y,
+		linear-gradient(#000, #000) 22px 0 / 100% 100% no-repeat;
+	filter: drop-shadow(0 18px 30px var(--shadow));
+	animation: drop 0.7s $ease-out both;
+
+	@include reduced-motion {
+		animation: none;
+	}
+}
+
+.path {
+	color: var(--muted);
+	font-size: 17px;
+	overflow-wrap: anywhere;
+
+	s {
+		text-decoration-color: var(--red);
+		text-decoration-thickness: 2px;
+	}
+}
+
+h1 {
+	margin: 0;
+	font: 700 120px/102px var(--hand);
+	color: var(--red);
+	rotate: -4deg;
+	transform-origin: left;
+}
+
+.back {
+	margin-top: $line;
+	font-family: var(--hand);
+	font-size: 26px;
+}
+
+@keyframes drop {
+	from {
+		opacity: 0;
+		translate: 0 -40px;
+		rotate: -9deg;
+	}
+}

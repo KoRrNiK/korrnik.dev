@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#3b3a36" />
+		<meta name="robots" content="noindex" />
+		<title>404 - korrnik.dev</title>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<script>
+			;(function () {
+				var d = document.documentElement,
+					s = {}
+				try {
+					s.t = localStorage.getItem('theme')
+					s.l = localStorage.getItem('lang')
+				} catch (e) {}
+				d.dataset.theme =
+					s.t === 'dark' || s.t === 'light'
+						? s.t
+						: matchMedia('(prefers-color-scheme: dark)').matches
+							? 'dark'
+							: 'light'
+				d.lang = s.l === 'pl' || s.l === 'en' ? s.l : /^pl\b/i.test(navigator.language || '') ? 'pl' : 'en'
+			})()
+		</script>
+		<script type="module" src="/src/notfound.ts"></script>
+	</head>
+	<body>
+		<main class="torn">
+			<p class="path"><s id="path">/</s></p>
+			<h1>404</h1>
+			<p lang="pl">tej strony tu nie ma.<br />kot ją zjadł. albo nigdy jej nie było.</p>
+			<p lang="en">this page is not here.<br />the cat ate it. or it never existed.</p>
+			<p class="back">
+				<a href="/"><span lang="pl">wróć do zeszytu</span><span lang="en">back to the notebook</span></a>
+			</p>
+		</main>
+	</body>
+</html>

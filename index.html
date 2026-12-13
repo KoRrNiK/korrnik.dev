@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#3b3a36" />
+		<title>korrnik.dev</title>
+		<meta name="description" content="korrnik - developer from Poland. Games, mods and the web." />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="canonical" href="https://korrnik.dev/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://korrnik.dev/" />
+		<meta property="og:title" content="korrnik.dev" />
+		<meta property="og:description" content="developer, Poland. games, mods and the web." />
+		<meta property="og:image" content="https://korrnik.dev/og.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="A notebook page with korrnik.dev handwritten on it and a doodled cat" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script>
+			;(function () {
+				var d = document.documentElement,
+					s = {}
+				try {
+					s.t = localStorage.getItem('theme')
+					s.l = localStorage.getItem('lang')
+				} catch (e) {}
+				var theme =
+					s.t === 'dark' || s.t === 'light'
+						? s.t
+						: matchMedia('(prefers-color-scheme: dark)').matches
+							? 'dark'
+							: 'light'
+				var lang = s.l === 'pl' || s.l === 'en' ? s.l : /^pl\b/i.test(navigator.language || '') ? 'pl' : 'en'
+				d.dataset.theme = theme
+				d.lang = lang
+				if (theme === 'dark')
+					document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e0e10')
+			})()
+		</script>
+		<style>
+			html {
+				background: #3b3a36;
+			}
+			html[data-theme='dark'],
+			html[data-theme='dark'] #loader {
+				background: #0e0e10;
+			}
+			#loader {
+				position: fixed;
+				inset: 0;
+				z-index: 100;
+				display: grid;
+				place-content: center;
+				justify-items: center;
+				gap: 14px;
+				background: #3b3a36;
+				color: #d8d3c4;
+				font:
+					13px ui-monospace,
+					'SF Mono',
+					Menlo,
+					Consolas,
+					monospace;
+				letter-spacing: 0.12em;
+				transition:
+					opacity 0.6s ease,
+					visibility 0.6s;
+			}
+			#loader i {
+				position: relative;
+				overflow: hidden;
+				display: block;
+				width: 96px;
+				height: 2px;
+				background: rgba(255, 255, 255, 0.12);
+			}
+			#loader i::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				width: 40%;
+				background: #ff7a7a;
+				animation: load 1.1s ease-in-out infinite;
+			}
+			@keyframes load {
+				from {
+					translate: -100% 0;
+				}
+				to {
+					translate: 250% 0;
+				}
+			}
+			.loaded #loader {
+				opacity: 0;
+				visibility: hidden;
+			}
+			@media (prefers-reduced-motion: reduce) {
+				#loader {
+					transition: none;
+				}
+				#loader i::after {
+					animation: none;
+					width: 100%;
+					opacity: 0.4;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div id="loader" aria-hidden="true">korrnik.dev<i></i></div>
+		<div id="app"></div>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>
